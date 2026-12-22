@@ -25,13 +25,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK platform 37 and build-tools
+      - name: Auto-detect Android API and install it
+        id: sdk
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for API in 37 36; do
+            if "$SDKMANAGER" "platforms;android-$API" "build-tools;$API.0.0" "platform-tools"; then
+              echo "API=$API" >> "$GITHUB_OUTPUT"
+              echo "Using Android API $API"
+              exit 0
+            fi
+          done
+          echo "Không cài được API 37 hoặc 36"
+          exit 1
+
+      - name: Sync compileSdk/targetSdk with detected API
+        run: |
+          API=${{ steps.sdk.outputs.API }}
+          sed -i -E "s/compileSdk = [0-9]+/compileSdk = $API/; s/targetSdk = [0-9]+/targetSdk = $API/" app/build.gradle.kts
+          grep -E "compileSdk|targetSdk" app/build.gradle.kts
 
       - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
