@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
 
-    private val tag = "SplendidWeb"
+    private val logTag = "SplendidWeb"
     private val localHost = "appassets.androidplatform.net"
     private val homeUrl = "https://$localHost/assets/game/index.html"
 
@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(m: ConsoleMessage): Boolean {
-                    Log.d(tag, "${m.messageLevel()} ${m.sourceId()}:${m.lineNumber()} ${m.message()}")
+                    Log.d(logTag, "${m.messageLevel()} ${m.sourceId()}:${m.lineNumber()} ${m.message()}")
                     return true
                 }
             }
@@ -81,9 +81,9 @@ class MainActivity : AppCompatActivity() {
                     error: WebResourceError
                 ) {
                     if (request.isForMainFrame) {
-                        Log.e(tag, "Main frame error ${error.errorCode}: ${error.description}")
+                        Log.e(logTag, "Main frame error ${error.errorCode}: ${error.description}")
                     } else {
-                        Log.e(tag, "Resource error ${request.url}: ${error.description}")
+                        Log.e(logTag, "Resource error ${request.url}: ${error.description}")
                     }
                 }
             }
