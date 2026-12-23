@@ -237,6 +237,23 @@
         }
       });
     }
+    // 3) Giữ mọi UI cấp cao nằm trong chiều rộng nhìn thấy: node nào lố ra một bên sẽ được đẩy vào lại.
+    // Chạy mỗi lần layout nên tự thích ứng với mọi tỉ lệ màn hình.
+    if (EDGE_UI) {
+      var L = centre.x - vs.width / 2, R = centre.x + vs.width / 2;
+      var kids = canvas.node.children;
+      for (var ki = 0; ki < kids.length; ki++) {
+        var kn = kids[ki];
+        if (!kn.activeInHierarchy) continue;
+        var bb = kn.getBoundingBoxToWorld();
+        if (bb.width > vs.width) continue;
+        var bbL = bb.x, bbR = bb.x + bb.width;
+        var dx = 0;
+        if (bbR > R) dx = R - bbR;
+        else if (bbL < L) dx = L - bbL;
+        if (dx) { kn.x += dx; replaced++; }
+      }
+    }
     return replaced;
   }
 

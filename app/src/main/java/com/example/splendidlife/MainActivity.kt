@@ -89,6 +89,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // WebView lấp đầy toàn bộ màn hình, giống cửa sổ desktop có thể resize.
         setContentView(webView)
         webView.loadUrl(homeUrl)
 
