@@ -253,7 +253,7 @@
         try {
           var sc = cc.director.getScene();
           if (sc !== lastScene) { lastScene = sc; passesOnScene = 0; setCanvasReady(false); }
-          var replaced = applyLayout();
+          var replaced = 0; try { replaced = applyLayout(); } catch (e2) { console.error('port applyLayout: ' + (e2 && e2.stack || e2)); }
           passesOnScene++;
           // Show once this scene has a replaced background. A loading view never shows the game's own art:
           // it waits for the loading image (with a time limit so the screen can never stay hidden).
